@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const me = useMe()
+const center = useCenter()
 
 async function logout() {
   await $fetch('/api/auth/logout', { method: 'POST' })
@@ -16,15 +17,16 @@ async function switchProfile(e: Event) {
 </script>
 
 <template>
-  <header class="bar">
-    <NuxtLink to="/books" class="brand">Mingo English</NuxtLink>
-    <template v-if="me">
-      <select v-if="me.profiles.length > 1" aria-label="Chọn học viên" :value="me.profileId" @change="switchProfile">
-        <option v-for="p in me.profiles" :key="p.id" :value="p.id">{{ p.name }}</option>
-      </select>
-      <span v-else>{{ me.guest ? 'Chơi thử' : me.profiles[0]?.name }}</span>
-      <button class="link" @click="logout">{{ me.guest ? 'Đăng nhập' : 'Đăng xuất' }}</button>
-    </template>
+  <header v-if="me" class="bar">
+    <NuxtLink to="/books" class="brand">
+      <img v-if="center.logo" :src="center.logo" alt="">
+      {{ center.name }}
+    </NuxtLink>
+    <select v-if="me.profiles.length > 1" aria-label="Chọn học viên" :value="me.profileId" @change="switchProfile">
+      <option v-for="p in me.profiles" :key="p.id" :value="p.id">{{ p.name }}</option>
+    </select>
+    <span v-else class="who">{{ me.guest ? 'Chơi thử' : me.profiles[0]?.name }}</span>
+    <button class="ghost" @click="logout">{{ me.guest ? 'Đăng nhập' : 'Đăng xuất' }}</button>
   </header>
   <main><slot /></main>
 </template>

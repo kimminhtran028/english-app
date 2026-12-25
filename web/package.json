@@ -7,10 +7,13 @@
     "build:games": "node scripts/build-games.mjs",
     "build": "nuxt build",
     "start": "node --env-file-if-exists=.env .output/server/index.mjs",
+    "center:export": "node scripts/export-content.mjs",
     "typecheck": "nuxt typecheck",
     "test": "node --test \"tests/*.test.ts\""
   },
   "dependencies": {
+    "@fontsource-variable/baloo-2": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
     "nuxt": "^4.7.1",
     "vue": "^3.5.48"
   },

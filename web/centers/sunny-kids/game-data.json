@@ -1,0 +1,11 @@
+{
+  "652": {
+    "name": "Ghép đôi cùng Bill",
+    "content": {
+      "items": [
+        { "text": "a ball", "image": "/media/images/unit1/ball.png", "audio": "/media/audios/UN00001/a_ball.mp3" },
+        { "text": "a book", "image": "/media/images/unit1/book2.png", "audio": "/media/audios/unit1/a-book.mp3" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Sunny Kids English",
+  "tagline": "Trung tâm mẫu để xem thử cách tùy chỉnh",
+  "theme": { "primary": "#c2410c", "accent": "#7c3aed", "highlight": "#ffd84d" },
+  "books": {
+    "1": { "name": "Sunny Starters 1", "description": "Giáo trình riêng của trung tâm" },
+    "4": { "hidden": true }
+  },
+  "units": { "1": { "name": "Sân trường của em" } },
+  "games": {
+    "14": { "name": "Nối từ siêu tốc", "description": "Nối nhanh từ với hình nào!" }
+  }
+}

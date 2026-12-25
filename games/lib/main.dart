@@ -70,6 +70,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
       HostBridge.emit('gameStart', {
         'index': _index,
         'total': _segments.length,
+        'gameItemId': _segments[_index].metadata['gameItemId'],
         'gameId': _segments[_index].metadata['gameId'],
       });
     } else {

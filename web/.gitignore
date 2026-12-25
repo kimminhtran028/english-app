@@ -1,0 +1,6 @@
+node_modules
+.nuxt
+.output
+.env
+# Bản build của ../games
+public/games

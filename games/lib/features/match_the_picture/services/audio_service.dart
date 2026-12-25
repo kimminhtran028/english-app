@@ -1,0 +1,116 @@
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
+
+class AudioService {
+  static final AudioService _instance = AudioService._internal();
+  factory AudioService() => _instance;
+  AudioService._internal();
+
+  late AudioPlayer _correctPlayer;
+  late AudioPlayer _wrongPlayer;
+  AudioPlayer? _wordPlayer;
+  bool _soundsPreloaded = false;
+  int _clientCount = 0;
+  bool _initialized = false;
+
+  bool get soundsPreloaded => _soundsPreloaded;
+
+  Future<void> initialize() async {
+    _clientCount++;
+    if (_initialized) return;
+    _correctPlayer = AudioPlayer();
+    _wrongPlayer = AudioPlayer();
+    await _preloadSounds();
+    _initialized = true;
+  }
+
+  Future<void> _preloadSounds() async {
+    try {
+      // Use mediaPlayer for MP3 for wider codec support
+      await _correctPlayer.setPlayerMode(PlayerMode.mediaPlayer);
+      await _wrongPlayer.setPlayerMode(PlayerMode.mediaPlayer);
+      await _correctPlayer.setReleaseMode(ReleaseMode.stop);
+      await _wrongPlayer.setReleaseMode(ReleaseMode.stop);
+      // Warm-up: set sources once
+      await _correctPlayer.setSource(AssetSource('sounds/correct.mp3'));
+      await _wrongPlayer.setSource(AssetSource('sounds/wrong-answer.mp3'));
+      await _correctPlayer.stop();
+      await _wrongPlayer.stop();
+      _soundsPreloaded = true;
+    } catch (e) {
+      debugPrint('Error preloading sounds: $e');
+    }
+  }
+
+  Future<void> playCorrectSound() async {
+    // await _playSound(true);
+  }
+
+  Future<void> playWrongSound() async {
+    await _playSound(false);
+  }
+
+  Future<void> _playSound(bool isCorrect) async {
+    if (!_initialized) return;
+    final player = isCorrect ? _correctPlayer : _wrongPlayer;
+    final source = AssetSource(
+      isCorrect ? 'sounds/correct.mp3' : 'sounds/wrong-answer.mp3',
+    );
+
+    try {
+      player.stop();
+      await player.play(source);
+      await player.onPlayerComplete.first;
+    } catch (e) {
+      debugPrint('Error playing sound: $e');
+    }
+  }
+
+  Future<void> playWordUrl(String? url) async {
+    if (url == null || url.isEmpty) return;
+    try {
+      _wordPlayer ??= AudioPlayer();
+      try {
+        await _wordPlayer!.stop();
+      } catch (_) {
+        _wordPlayer = AudioPlayer();
+      }
+      await _wordPlayer!.setPlayerMode(PlayerMode.mediaPlayer);
+      await _wordPlayer!.setReleaseMode(ReleaseMode.stop);
+      await _wordPlayer!.play(UrlSource(url));
+      await _wordPlayer!.onPlayerComplete.first;
+    } catch (e) {
+      debugPrint('Error playing word audio: $e');
+    }
+  }
+
+  Future<void> stopAll() async {
+    try {
+      if (_initialized) {
+        await _correctPlayer.stop();
+        await _wrongPlayer.stop();
+      }
+      await _wordPlayer?.stop();
+    } catch (_) {}
+  }
+
+  void dispose() {
+    if (_clientCount > 0) {
+      _clientCount--;
+    }
+    if (_clientCount > 0 || !_initialized) return;
+    // Last client disconnected: stop playback but keep the service alive.
+    // Destroying and re-initializing the singleton causes a race condition in
+    // mix mode where the new session's bloc initializes before the old bloc's
+    // deferred dispose runs, resulting in the service being torn down mid-use.
+    try {
+      _correctPlayer.stop();
+    } catch (_) {}
+    try {
+      _wrongPlayer.stop();
+    } catch (_) {}
+    try {
+      _wordPlayer?.stop();
+    } catch (_) {}
+  }
+}

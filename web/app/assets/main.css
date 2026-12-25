@@ -1,0 +1,31 @@
+:root { --ink: #1d3557; --blue: #1769c2; --bg: #eaf6ff; --line: #c5def2; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+a { color: var(--blue); }
+.bar { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { margin-right: auto; font-size: 20px; font-weight: 800; text-decoration: none; }
+main { max-width: 1080px; margin: 0 auto; padding: 20px; }
+h1 { margin: 8px 0 16px; font-size: 26px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.tile { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 12px; color: inherit; text-decoration: none; }
+a.tile:hover { border-color: var(--blue); }
+.tile img, .noimage { width: 100%; height: 130px; object-fit: contain; border-radius: 10px; background: var(--bg); }
+.noimage { display: grid; place-items: center; font-size: 48px; font-weight: 800; color: var(--blue); }
+.disabled { opacity: .5; }
+.login { display: grid; gap: 14px; max-width: 380px; margin: 40px auto; padding: 24px; }
+.login label { display: grid; gap: 4px; }
+input, select { width: 100%; padding: 10px; font: inherit; border: 1px solid #8fb3cf; border-radius: 10px; background: #fff; }
+select { width: auto; padding: 6px; }
+button { font: inherit; cursor: pointer; }
+.primary { padding: 12px 24px; color: #fff; font-weight: 700; background: var(--blue); border: 0; border-radius: 12px; }
+.link { padding: 0; color: var(--blue); text-decoration: underline; background: none; border: 0; }
+button:disabled { opacity: .6; cursor: default; }
+.error { color: #b3261e; }
+/* Game vẽ theo tỉ lệ điện thoại đứng nên giữ khung đó trên màn hình rộng. */
+.play { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; background: var(--bg); }
+.playbar { display: flex; justify-content: space-between; width: 100%; max-width: 560px; padding: 8px 14px; }
+.stage { position: relative; flex: 1; width: min(100%, calc((100dvh - 40px) * .56)); min-height: 0; }
+.stage iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; background: #fff; }
+.cover p { margin: 0; }

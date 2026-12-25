@@ -1,0 +1,118 @@
+{
+  "@@locale": "vi",
+  "my_profile": "Hồ Sơ Cá Nhân",
+  "your_liked_videos": "Video bạn đã thích",
+  "no_video": "Không có video",
+  "privacy_policy": "Chính Sách Bảo Mật",
+  "log_out": "Đăng xuất",
+  "loading": "Đang tải...",
+  "setting": "Cài Đặt",
+  "change_password": "Đổi Mật Khẩu",
+  "good_to_see_you": "Rất vui được gặp bạn",
+  "point": "Điểm",
+  "word_scramble": "Sắp Xếp Từ",
+  "spot_the_difference": "Tìm Điểm Khác Biệt",
+  "match_the_picture": "Ghép Hình Ảnh",
+  "translate_and_listen": "Dịch & Nghe",
+  "conversation": "Hội Thoại",
+  "arrange_words": "Sắp xếp từ",
+  "memory": "Trí Nhớ",
+  "unscramble_letters_summary": "Sắp xếp các chữ cái để khớp với hình ảnh bên dưới",
+  "choose_correct_picture_summary": "Chọn hình ảnh gần đúng nhất",
+  "match_picture_word_summary": "Ghép hình ảnh với từ đúng",
+  "translate_vietnamese_summary": "Sắp xếp từ tiếng Việt để dịch câu tiếng Anh",
+  "network_error_title": "Úi!",
+  "network_error_message": "Chúng tôi không thể kết nối với hệ thống máy chủ. Vui lòng kiểm tra kết nối mạng của bạn và thử lại.",
+  "auth_error_generic": "Có lỗi xảy ra, vui lòng thử lại sau.",
+  "@auth_error_generic": {
+    "description": "Thông báo lỗi chung khi đăng nhập thất bại"
+  },
+  "ok": "OK",
+  "word_scramble_title": "SẮP XẾP TỪ",
+  "correct": "Đúng rồi!",
+  "incorrect": "Sai rồi",
+  "skip": "Bỏ qua",
+  "check_it": "Kiểm tra",
+  "try_again": "Thử lại",
+  "next": "Tiếp theo",
+  "translate": "Dịch",
+  "translate_into_vietnamese": "Dịch sang tiếng Việt",
+  "select_here": "Chọn ở đây",
+  "match_the_picture_title": "Ghép Hình Ảnh",
+  "choose_picture_for_word": "Chọn hình ảnh cho từ đã cho",
+  "spot_the_difference_title": "Tìm Điểm Khác Biệt",
+  "choose_almost_correct_picture": "Chọn hình ảnh gần đúng nhất",
+  "find_my_name_title": "Tên Của Tôi Là Gì?",
+  "choose_name_for_picture": "Nhìn vào hình ảnh và tìm tên đúng",
+  "count_items_and_choose_number": "Đếm các vật phẩm và chọn số đúng.",
+  "mix_mode_title": "Chế độ Mix",
+  "@mix_mode_title": {
+    "description": "Tiêu đề màn Mix Mode"
+  },
+  "mix_mode_description": "Chơi liên tiếp nhiều mini game với chuyển cảnh mượt mà.",
+  "@mix_mode_description": {
+    "description": "Mô tả màn Mix Mode"
+  },
+  "mix_mode_select_lesson": "Chọn bài",
+  "@mix_mode_select_lesson": {
+    "description": "Nhãn chọn bài học"
+  },
+  "mix_mode_play_button": "Chơi bài học",
+  "@mix_mode_play_button": {
+    "description": "Nút CTA"
+  },
+  "mix_mode_loading": "Đang chuẩn bị trò chơi...",
+  "@mix_mode_loading": {
+    "description": "Thông báo loading"
+  },
+  "mix_mode_error": "Không thể tải bài học lúc này.",
+  "@mix_mode_error": {
+    "description": "Thông báo lỗi Mix Mode"
+  },
+  "mix_mode_retry": "Thử lại",
+  "@mix_mode_retry": {
+    "description": "Nút thử lại"
+  },
+  "mix_mode_completed": "Tuyệt! Bạn đã hoàn thành bài mix này.",
+  "@mix_mode_completed": {
+    "description": "Thông báo hoàn thành"
+  },
+  "mix_mode_end_lesson_title": "Tuyệt vời!!! Bạn làm được rồi!",
+  "@mix_mode_end_lesson_title": {
+    "description": "Tiêu đề chúc mừng kết thúc bài học"
+  },
+  "mix_mode_end_lesson_subtitle": "Tiếp tục nào! Bạn đang làm rất tốt! 🦩",
+  "@mix_mode_end_lesson_subtitle": {
+    "description": "Phụ đề khích lệ kết thúc bài học"
+  },
+  "mix_mode_end_lesson_button": "Tiếp tục",
+  "@mix_mode_end_lesson_button": {
+    "description": "Nút tiếp tục kết thúc bài học"
+  },
+  "mix_mode_placeholder_instruction": "Bấm Next để mô phỏng hoàn thành lượt chơi.",
+  "@mix_mode_placeholder_instruction": {
+    "description": "Hướng dẫn placeholder"
+  },
+  "error_loading_games": "Không thể tải danh sách game lúc này.",
+  "@error_loading_games": {
+    "description": "Thông báo lỗi khi tải danh sách game"
+  },
+  "retry": "Thử lại",
+  "@retry": {
+    "description": "Nút thử lại"
+  },
+  "no_books": "Hiện tại không có sách nào.",
+  "no_units": "Không có unit nào cho cuốn sách này.",
+  "no_lessons": "Không có bài học nào cho unit này.",
+  "no_find_and_circle_items": "Không có câu đố tìm chữ nào.",
+  "no_listen_and_circle_items": "Không có bài Listen and circle nào.",
+  "mix_mode_lesson_label": "Bài {lesson}",
+  "@mix_mode_lesson_label": {
+    "description": "Nhãn chip bài học",
+    "placeholders": {
+      "lesson": {
+        "type": "int"
+      }
+    }
+  }
+}
